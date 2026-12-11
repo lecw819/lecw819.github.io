@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>POKÉMON MATCHUP | 1대1 상성 분석</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="wrap header"><a class="brand" href="#top">POKÉMON <span>MATCHUP</span></a><nav><a href="#setup">대결 설정</a><a href="#analysis">분석 결과</a><a href="#guide">계산 기준</a></nav></div></header>
+<main class="wrap" id="top">
+    <div class="intro"><span class="eyebrow">M-D 데이터 · 365개 이름 및 형태</span><h1>1대1 상성 분석</h1><p>두 포켓몬의 기본 타입 상성과 스피드 종족값으로 종합 우위를 비교합니다.</p></div>
+    <section id="setup">
+        <div class="section-head"><h2>대결 설정</h2><span class="eyebrow">1 VS 1</span></div>
+        <div class="versus">
+            <section class="fighter own">
+                <div class="fighter-head"><h3>내 포켓몬</h3><span>기본 타입 사용</span></div>
+                <div class="identity">
+                    <img id="ownImg" alt="내 포켓몬 이미지">
+                    <div class="name-fields">
+                        <label for="own">포켓몬 선택</label>
+                        <select id="own" onchange="updateSelection()"></select>
+                        <h3 id="ownName"></h3>
+                        <p id="ownType" class="type-line"></p>
+                    </div>
+                </div>
+            </section>
+            <section class="fighter enemy">
+                <div class="fighter-head"><h3>상대 포켓몬</h3><span>기본 타입 사용</span></div>
+                <div class="identity">
+                    <img id="rivalImg" alt="상대 포켓몬 이미지">
+                    <div class="name-fields">
+                        <label for="rival">포켓몬 선택</label>
+                        <select id="rival" onchange="updateSelection()"></select>
+                        <h3 id="rivalName"></h3>
+                        <p id="rivalType" class="type-line"></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <button class="analyze-button" type="button" onclick="analyze()">대결 분석하기</button>
+        <p class="hint">포켓몬 선택 후 분석 버튼을 누르세요. 기술 습득 여부는 확인하지 않습니다.</p>
+    </section>
+    <section id="analysis" aria-live="polite">
+        <div class="section-head"><h2>분석 결과</h2><span class="eyebrow">TYPE &amp; SPEED</span></div>
+        <div class="verdict">
+            <div><span class="eyebrow">종합 점수 기준</span><h3 id="verdict">분석 대기</h3><p>실제 피해량이나 승률을 의미하지 않습니다.</p></div>
+            <div class="speed-result"><span>스피드 종족값</span><strong><span id="ownSpeed">—</span> : <span id="rivalSpeed">—</span></strong><span id="speedResult">—</span></div>
+        </div>
+        <div class="versus">
+            <section class="attack-result own">
+                <h3>내 포켓몬 → 상대</h3>
+                <p class="hint">기본 타입별 공격 상성 배율</p>
+                <p id="ownDetail" class="attack-detail"></p>
+                <div class="best"><span>최고 공격 배율</span><strong id="ownPower">—</strong></div>
+                <div class="best"><span>종합 점수</span><strong id="ownScore">—</strong></div>
+            </section>
+            <section class="attack-result enemy">
+                <h3>상대 포켓몬 → 나</h3>
+                <p class="hint">기본 타입별 공격 상성 배율</p>
+                <p id="rivalDetail" class="attack-detail"></p>
+                <div class="best"><span>최고 공격 배율</span><strong id="rivalPower">—</strong></div>
+                <div class="best"><span>종합 점수</span><strong id="rivalScore">—</strong></div>
+            </section>
+        </div>
+    </section>
+    <section id="guide" class="guide">
+        <h2>계산 기준 및 이용 안내</h2>
+        <h3>상성 배율</h3><p>각 포켓몬의 기본 타입별 공격 배율을 계산한 후 최고 배율을 구합니다. 복합 타입은 각 배율을 곱합니다. 예: 얼음 → 땅/드래곤 = 4배.</p>
+        <h3>스피드</h3><p>스피드 종족값을 비교해 점수에 반영합니다. 실제 실수치, 선공 순서, 기술 습득 여부, 자속, 특성, 도구, 피해량 등은 반영하지 않습니다.</p>
+        <h3>종합 점수</h3><p>기본 점수 = 최고 공격 배율 × 2 − 최고 피격 배율 × 2. 점수 계산에서만 4배를 3배로 바꿉니다(실제 상성 표시는 4배 유지). 스피드 종족값이 높으면 공격 배율 × 2를 더하고, 낮으면 피격 배율 × 2를 뺍니다. 같으면 보정하지 않습니다. 양쪽 점수를 비교하며, 동점이면 동률입니다. 이 점수는 자체 평가 기준으로 실제 승률이 아닙니다.</p>
+        <hr class="source-divider">
+        <h3>데이터 및 이미지 출처</h3>
+        <ul class="source-list">
+            <li><a href="https://news.pokemon-home.com/ko/page/878.html">M-D 공식 공지</a></li>
+            <li><a href="https://bulbapedia.bulbagarden.net/wiki/Regulation_Set_M-D">M-D 참가 목록 참고</a></li>
+            <li><a href="https://www.poketools.com/champions-megas">메가진화 타입</a></li>
+            <li><a href="https://pochamlab.com/ko/speed-tiers/">포챔랩 스피드표</a></li>
+            <li><a href="https://pokemondb.net/type">Pokémon Database 상성표 (6세대 이후)</a></li>
+            <li><a href="https://play.pokemonshowdown.com/sprites/gen5/">Pokémon Showdown 이미지</a></li>
+        </ul>
+        <p>기존 프로젝트의 데이터 스냅샷을 재사용했으며 최신 목록을 보장하지 않습니다.</p>
+        <hr class="source-divider">
+        <h3>저작권 및 이용 안내</h3>
+        <p>본 사이트는 대학 수업 과제로 제작한 비영리·교육 목적의 비공식 팬 프로젝트이며, 공식 포켓몬 서비스 및 관련 권리자와 무관합니다.</p>
+        <p>포켓몬 캐릭터·명칭·이미지의 권리는 Nintendo, Creatures, GAME FREAK, The Pokémon Company 및 해당 제작자에게 귀속됩니다. 이미지는 <a href="https://play.pokemonshowdown.com/sprites/gen5/">Pokémon Showdown</a>에서 불러옵니다.</p>
+        <p>별도의 이미지 이용 허락은 확인하지 않았으며, 출처 표기가 이용 허락을 의미하지 않습니다. 권리자 요청 시 해당 이미지의 표시를 중단하겠습니다.</p>
+    </section>
+</main>
+<footer class="wrap">POKÉMON MATCHUP · 기초웹프로그래밍 개인 프로젝트</footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
